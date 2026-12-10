@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://d3mhthsm7t518"]
+
+[ext_resource type="Script" uid="uid://bfo45ogy7g0qr" path="res://Scenes/main_menu.gd" id="1_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://d1m7ofxah87j8" path="res://kenney_space-shooter-redux/Backgrounds/bg.png" id="1_28flt"]
+[ext_resource type="FontFile" uid="uid://btwjlfcwrcf3e" path="res://kenney_space-shooter-redux/Audiowide-Regular.ttf" id="3_1ehe0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ehe0"]
+texture = ExtResource("1_28flt")
+modulate_color = Color(0.34781694, 0.34781697, 0.3478169, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
+bg_color = Color(0, 0, 0, 0.42745098)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opfnp"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cp0ys"]
+
+[node name="MainMenu" type="Control" unique_id=1583050297]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ehe0")
+
+[node name="Panel" type="Panel" parent="." unique_id=56990437]
+layout_mode = 0
+offset_right = 1276.0
+offset_bottom = 726.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_1ehe0")
+
+[node name="Label" type="Label" parent="." unique_id=763887231]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.687
+offset_top = -170.0
+offset_right = 295.688
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_1ehe0")
+theme_override_font_sizes/font_size = 77
+text = "SPACE SURVIVAL"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=961181077]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.75
+offset_top = 40.0
+offset_right = 126.75
+offset_bottom = 212.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=533171058]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
+theme_override_colors/font_pressed_color = Color(0.4506483, 0.4506483, 0.45064825, 1)
+theme_override_colors/font_hover_color = Color(0.40069774, 0.40069774, 0.40069768, 1)
+theme_override_fonts/font = ExtResource("3_1ehe0")
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_n45e2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cp0ys")
+text = "START GAME"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1624589309]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
+theme_override_colors/font_pressed_color = Color(0.4506483, 0.4506483, 0.45064825, 1)
+theme_override_colors/font_hover_color = Color(0.40069774, 0.40069774, 0.40069768, 1)
+theme_override_fonts/font = ExtResource("3_1ehe0")
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_n45e2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cp0ys")
+text = "EXIT"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_START_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_EXIT_pressed"]

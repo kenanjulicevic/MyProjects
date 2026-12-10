@@ -1,0 +1,10 @@
+# Godot cache
+.godot/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Linux
+.directory
+.Trash-*

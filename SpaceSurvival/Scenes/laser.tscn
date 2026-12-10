@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://7ang5hhle07d"]
+
+[ext_resource type="Texture2D" uid="uid://c4xsbffjqbkj" path="res://kenney_space-shooter-redux/PNG/Lasers/laserBlue01.png" id="1_r1bh0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r1bh0"]
+radius = 5.0
+height = 58.0
+
+[node name="Area2D" type="Area2D" unique_id=2928025]
+
+[node name="Laser" type="Sprite2D" parent="." unique_id=1225990216]
+texture = ExtResource("1_r1bh0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=186243266]
+shape = SubResource("CapsuleShape2D_r1bh0")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://e1iblc3og0u7"]
+
+[ext_resource type="Texture2D" uid="uid://ffbko2vdj6kq" path="res://kenney_space-shooter-redux/PNG/Meteors/meteorBrown_big3.png" id="1_5civa"]
+[ext_resource type="Script" uid="uid://cthcsevlq8b1n" path="res://Scenes/meteor.gd" id="1_wm1ig"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5civa"]
+radius = 36.05551
+
+[node name="Meteor" type="Area2D" unique_id=818047905]
+collision_layer = 2
+script = ExtResource("1_wm1ig")
+
+[node name="MeteorBrownBig3" type="Sprite2D" parent="." unique_id=570144275]
+position = Vector2(2, 0)
+texture = ExtResource("1_5civa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039109284]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_5civa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
