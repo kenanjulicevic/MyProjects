@@ -1,7 +1,7 @@
 use rusqlite::Connection;
 
 pub fn initialize_database() -> Connection {
-    let conn = Connection::open("progmag.db")
+    let conn = Connection::open("../../ProgMagDB/progmag.db")
         .expect("Failed to open database");
 
     conn.execute_batch(

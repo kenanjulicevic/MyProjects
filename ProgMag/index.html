@@ -1,13 +1,80 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>progmag</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROGMAG</title>
+    <link rel="stylesheet" href="/src/index.css">
+</head>
+
+<body>
+    <div class="app dark" id="app">
+
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <span class="brand-symbol">progmag.</span>
+                </div>
+
+                <div class="nav-section-label">WORKSPACE</div>
+
+                <nav>
+                    <button class="new-task-sidebar" id="new-task-button">
+                        <span>+</span> New task
+                    </button>
+
+                    <button class="new-categorie-sidebar" id="new-category-button">
+                        <span>+</span> New Category
+                    </button>
+
+                    <button class="nav-link active" data-page="Overview">
+                        <span>◫</span> Overview
+                    </button>
+
+                    <button class="nav-link" data-page="Calendar">
+                        <span>🗓</span> Calendar
+                    </button>
+                    
+                    <button class="nav-link" data-page="Manage Tasks">
+                        <span>☷</span> Manage tasks
+                    </button>
+                </nav>
+                <div class="nav-section-label categories-label">CATEGORIES</div>
+                <div id="category-list"></div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="nav-link" data-page="Settings">
+                    <span>⚙</span> Settings
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb" id="breadcrumb">
+                        WORKSPACE / OVERVIEW
+                    </div>
+                    <h1 id="page-title">Overview</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" id="theme-button">
+                        ☼
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-content" id="page-content">
+                <!-- JavaScript prikazuje sadržaj stranice ovdje -->
+            </div>
+        </main>
+
+        <div id="modal-container"></div>
+
+    </div>
+
+    <script type="module" src="/src/script.js"></script>
+</body>
 </html>
