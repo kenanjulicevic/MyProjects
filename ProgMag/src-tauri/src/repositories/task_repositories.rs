@@ -95,3 +95,20 @@ pub fn delete_task(conn: &Connection, task_id: i32) -> rusqlite::Result<()> {
 
     Ok(())
 }
+
+pub fn edit_task(conn: &Connection, task_id: i32, task_name: &str, task_description: Option<&str>, category_id: Option<i32>, task_status: &str, task_priority: &str, task_deadline: Option<i64>) -> rusqlite::Result<()> {
+    conn.execute(
+        "UPDATE tasks SET task_name = ?1, task_description = ?2, category_id = ?3, task_status = ?4, task_priority = ?5, task_deadline = ?6 WHERE task_id = ?7",
+        (
+            task_name,
+            task_description,
+            category_id,
+            task_status,
+            task_priority,
+            task_deadline,
+            task_id,
+        ),
+    )?;
+
+    Ok(())
+}

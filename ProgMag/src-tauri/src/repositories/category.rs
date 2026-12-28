@@ -30,7 +30,6 @@ pub fn get_categories(conn: &Connection) -> Vec<Category> {
 }
 
 pub fn delete_category(conn: &Connection, category_id: i32) -> rusqlite::Result<()> {
-    // ukloni kategoriju sa taskova
     conn.execute(
         "UPDATE tasks SET category_id = NULL WHERE category_id = ?1",
         [category_id],

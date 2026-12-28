@@ -9,7 +9,9 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.13.0"
+    "@tauri-apps/api": "^2.13.0",
+    "fullcalendar": "^7.2.0",
+    "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.1",

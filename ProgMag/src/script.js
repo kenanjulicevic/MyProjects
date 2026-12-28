@@ -1,4 +1,12 @@
 import { invoke } from '@tauri-apps/api/core'
+import { Calendar } from 'fullcalendar'
+import themePlugin from 'fullcalendar/themes/pulse'
+import dayGridPlugin from 'fullcalendar/daygrid'
+
+import 'fullcalendar/skeleton.css'
+import 'fullcalendar/themes/pulse/theme.css'
+import 'fullcalendar/themes/pulse/palettes/blue.css'
+import interactionPlugin from 'fullcalendar/interaction'
 
 // GLAVNO STANJE APLIKACIJE
 
@@ -51,6 +59,7 @@ function renderPage() {
     if (page === 'Overview') renderDashboard()
     if (page === 'Manage Tasks') renderManageTasks()
     if (page === 'Settings') renderSettings()
+    if (page === 'Calendar') renderCalendar()
 }
 
 // POMOĆNE FUNKCIJE
@@ -80,6 +89,64 @@ function formatDeadline(deadline) {
 function getCategoryName(id) {
     return categories.find(c => c.id === id)?.name ?? 'No category'
 }
+
+// KALENDAR
+
+let calendar
+
+function renderCalendar() {
+    calendar?.destroy()
+    pageContent.innerHTML = '<div id="calendar"></div>'
+
+    const now = new Date()
+
+    calendar = new Calendar(document.getElementById('calendar'), {
+        plugins: [themePlugin, dayGridPlugin, interactionPlugin],
+        initialView: 'dayGridMonth',
+        firstDay: 1,
+        height: 'calc(100vh - 160px)',
+        colorScheme: theme,
+
+        //mjesec i godina gore , strelice desno i lijevo
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: ''
+        },
+        titleFormat: { year: 'numeric', month: 'long' },
+
+        //ne moze se ic prije trenurnog mjeseca
+        validRange: {
+            start: new Date(now.getFullYear(), now.getMonth(), 1)
+        },
+
+        //task kao obojena traka unutar dana
+        eventDisplay: 'block',
+        eventTimeFormat: {hour: '2-digit', minute: '2-digit', hour12: false},
+
+        eventClick: info => openTaskDetails(Number(info.event.id)),
+
+        dateClick: info => {
+            openTaskModal()
+            document.getElementById('task-date').value = info.dateStr
+        },
+
+
+        events: tasks
+            .filter(task => task.deadline)
+            .map(task => ({
+                id: String(task.id),
+                title: task.title,
+                start: new Date(Number(task.deadline)),
+                color: task.status === 'Completed'
+                    ? '#888888'
+                    : categories.find(c => c.id === task.categoryId)?.color ?? '#a6b0ff'
+            }))
+    })
+    
+    calendar.render()
+}
+
 
 // DASHBOARD
 
@@ -228,7 +295,9 @@ function renderManageTasks() {
                             <small>${escapeHTML(getCategoryName(task.categoryId))} · ${escapeHTML(task.priority)}</small>
                             <small>${escapeHTML(task.status)}</small>
                             <small>${escapeHTML(formatDeadline(task.deadline))}</small>
-                            <button class="subtle-action" data-delete-task="${task.id}">Delete</button>
+                            <button class="subtle-action" data-open-task="${task.id}">Details</button>
+                            <button class="subtle-action-edit" data-edit-task="${task.id}">Edit</button>
+                            <button class="subtle-action-delete" data-delete-task="${task.id}">Delete</button>
                         </div>
                     </div>
                 `
@@ -251,6 +320,14 @@ function renderManageTasks() {
     board.querySelectorAll('[data-delete-task]').forEach(button => {
         button.addEventListener('click', () =>
             deleteTask(Number(button.dataset.deleteTask)))
+    })
+
+    board.querySelectorAll('[data-open-task]').forEach(button => {
+    button.addEventListener('click', () => openTaskDetails(Number(button.dataset.openTask)))
+    })
+
+    board.querySelectorAll('[data-edit-task]').forEach(button => {
+    button.addEventListener('click', () => editTask(Number(button.dataset.editTask)))
     })
 }
 
@@ -348,12 +425,27 @@ async function loadTasks() {
     }
 }
 
+function timeOptions(count, selected) {
+    return Array.from({ length: count }, (_, i) => {
+        const value = String(i).padStart(2, '0')
+        return `<option value="${value}" ${i === selected ? 'selected' : ''}>${value}</option>`
+    }).join('')
+}
+
+function readDeadline() {
+    const date = document.getElementById('task-date').value
+    const hour = document.getElementById('task-hour').value
+    const minute = document.getElementById('task-minute').value
+
+    return date ? new Date(`${date}T${hour}:${minute}`).getTime() : null
+}
+
 async function addTask() {
     const taskName = document.getElementById('task-name').value.trim()
     const taskDescription = document.getElementById('task-description').value.trim()
     const categoryId = document.getElementById('task-category').value
     const taskPriority = document.getElementById('task-priority').value
-    const taskDeadline = document.getElementById('task-deadline').value
+    const taskDeadline = readDeadline()
 
     if (!taskName) {
         alert('Enter task name!')
@@ -408,6 +500,93 @@ async function deleteTask(id) {
         console.error('Error deleting task:', error)
         alert('Failed to delete task: ' + error)
     }
+}
+
+async function editTask(id) {
+    const task = tasks.find(t => t.id === id)
+    if (!task) return
+
+    openTaskModal()
+
+    const field = name => document.getElementById(`task-${name}`)
+    document.querySelector('.modal-window h2').textContent = 'Edit Task'
+    field('name').value = task.title
+    field('description').value = task.description ?? ''
+    field('category').value = task.categoryId ?? ''
+    field('priority').value = task.priority
+    if (task.deadline) {
+    const d = new Date(task.deadline)
+    const pad = n => String(n).padStart(2, '0')
+
+    field('date').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+    field('hour').value = pad(d.getHours())
+    field('minute').value = pad(d.getMinutes())
+}
+
+    // kopija dugmeta nema stari listener (addTask)
+    const oldButton = document.getElementById('save-task')
+    const saveButton = oldButton.cloneNode(true)
+    saveButton.textContent = 'Save changes'
+    oldButton.replaceWith(saveButton)
+
+    saveButton.addEventListener('click', async () => {
+        const name = field('name').value.trim()
+        if (!name) return alert('Enter task name!')
+
+        try {
+            await invoke('edit_task', {
+                taskId: id,
+                taskName: name,
+                taskDescription: field('description').value.trim() || null,
+                categoryId: field('category').value ? Number(field('category').value) : null,
+                taskStatus: task.status,
+                taskPriority: field('priority').value,
+                taskDeadline: readDeadline()
+            })
+
+            await loadTasks()
+            closeModal()
+            renderPage()
+        } catch (error) {
+            alert('Failed to edit task: ' + error)
+        }
+    })
+}
+
+// modal za detalje taska
+function openTaskDetails(id) {
+    const task = tasks.find(t => t.id === id)
+    if (!task) return
+
+    document.getElementById('modal-container').innerHTML = `
+        <div class="modal-backdrop" id="modal-backdrop">
+            <div class="modal-window">
+                <h2>${escapeHTML(task.title)}</h2>
+                <p>${escapeHTML(task.description || 'No description.')}</p>
+
+                <label>Category</label>
+                <div>${escapeHTML(getCategoryName(task.categoryId))}</div>
+
+                <label>Priority</label>
+                <div>${escapeHTML(task.priority)}</div>
+
+                <label>Status</label>
+                <div>${escapeHTML(task.status)}</div>
+
+                <label>Deadline</label>
+                <div>${escapeHTML(formatDeadline(task.deadline))}</div>
+
+                <div class="modal-actions">
+                    <button id="close-details">Close</button>
+                </div>
+            </div>
+        </div>
+    `
+
+    document.getElementById('close-details')
+        .addEventListener('click', closeModal)
+
+    closeOnBackdrop()
 }
 
 // KATEGORIJE
@@ -555,7 +734,13 @@ function openTaskModal() {
                 </select>
 
                 <label>Deadline</label>
-                <input type="datetime-local" id="task-deadline">
+                <input type="date" id="task-date">
+
+                <label>Time</label>
+                <div style="display: flex; gap: 8px">
+                <select id="task-hour">${timeOptions(24, 23)}</select>
+                <select id="task-minute">${timeOptions(60, 59)}</select>
+                </div>
 
                 <div class="modal-actions">
                     <button id="cancel-task">Cancel</button>
@@ -573,6 +758,9 @@ function openTaskModal() {
 
     closeOnBackdrop()
 }
+
+//automatsko slanje mailova
+function sendEmailNotifications() {}
 
 // POVEZIVANJE DUGMADI
 

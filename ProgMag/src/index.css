@@ -387,9 +387,37 @@ button {
   font-size: 10px;
 }
 
+.subtle-action-edit {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.subtle-action-delete {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .subtle-action:hover {
   border-color: var(--green);
   color: var(--green);
+}
+
+.subtle-action-delete:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.subtle-action-edit:hover {
+  border-color: var(--purple);
+  color: var(--purple);
 }
 
 .upcoming-title {
@@ -1115,3 +1143,28 @@ button {
 .category-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .category-chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid #8884; border-radius: 20px; }
 .category-chip .widget-dot { margin: 0; }
+
+.modal-window select,
+.modal-window input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--background) !important;
+    color: var(--text) !important;
+    color-scheme: dark;
+}
+
+.app.light .modal-window select,
+.app.light .modal-window input[type="date"] {
+    color-scheme: light;
+}
+
+.modal-window select {
+    padding-right: 30px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
